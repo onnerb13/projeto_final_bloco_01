@@ -34,10 +34,10 @@ export default function main() {
 
 
         if (opcao === 0) {
-            //geraSobre();
+            sobre();
+            
             process.exit(0);
         }
-
         switch (opcao) {
             case 1: {
                 console.log("LISTAGEM DE PRODUTOS");
@@ -153,5 +153,11 @@ function gerarECadastrarProdutos(controller: ProdutoController): void {
     controller.cadastrar(new Papelaria(controller.gerarID(), "Agenda 2026", 45.00, "Couro Sintético"));
 }
 
-
+function sobre(): void {
+    console.log("\n*******************************************************");
+    console.log("Projeto Desenvolvido por: ");
+    console.log("Carlos Brenno da Cunha Teixeira - brennobelmont@gmail.com");
+    console.log("github.com/onnerb13");
+    console.log("*********************************************************");
+}
 main();
