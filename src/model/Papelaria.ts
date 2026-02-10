@@ -1,34 +1,34 @@
 import Produto from "./Produto"
 
 export default class Papelaria extends Produto{
-    private _composicao1: string;
+    private _composicao: string;
 
 
-	  constructor(id: number, nome: string, preco: number, composicao1: string) {
+	  constructor(id: number, nome: string, preco: number, composicao: string) {
         super(id, nome, 2, preco);
-        this._composicao1 = composicao1;
+        this._composicao = composicao;
     }    
 
     /**
-     * Getter composicao1
+     * Getter composicao
      * @return {number}
      */
-	public get composicao1(): string {
-		return this._composicao1;
+	public get composicao(): string {
+		return this._composicao;
 	}
 
     /**
-     * Setter composicao1
+     * Setter composicao
      * @param {number} value
      */
-	public set composicao1(value: string) {
-		this._composicao1 = value;
+	public set composicao(value: string) {
+		this._composicao = value;
 	}
 
     
     public visualizar(): void {
         super.visualizar();
-        console.log(`   Composicao: ${this._composicao1}`);
+        console.log(`   Composicao: ${this._composicao}`);
         console.log(`***************************** \n` );
     }
 

@@ -1,34 +1,34 @@
 import Produto from "./Produto";
 
-export default class Console extends Produto {
-    private _armazenamento: string;
+export default class Artesanato extends Produto {
+    private _material: string;
 
 
-	  constructor(id: number, nome: string, preco: number, armazenamento: string) {
+	  constructor(id: number, nome: string, preco: number, material: string) {
         super(id, nome, 1, preco);
-        this._armazenamento = armazenamento;
+        this._material = material;
     }    
 
     /**
-     * Getter armazenamento
+     * Getter material
      * @return {number}
      */
-	public get armazenamento(): string {
-		return this._armazenamento;
+	public get material(): string {
+		return this._material;
 	}
 
     /**
-     * Setter armazenamento
+     * Setter material
      * @param {number} value
      */
-	public set armazenamento(value: string) {
-		this._armazenamento = value;
+	public set material(value: string) {
+		this._material = value;
 	}
 
     
     public visualizar(): void {
         super.visualizar();
-        console.log(`   Tipo: ${this._armazenamento}`);
+        console.log(`   Tipo: ${this._material}`);
         console.log(`***************************** \n` );
     }
 
