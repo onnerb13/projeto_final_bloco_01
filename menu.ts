@@ -1,59 +1,95 @@
-import leia from "readline-sync"
-while (true) {
+import rls from "readline-sync";
+import Artesanato from "./src/model/Artesanato";
+import Papelaria from "./src/model/Papelaria";
 
-    console.log("*****************************************************");
-    console.log("                Armarim do carlinhos                 ");
-    console.log("*****************************************************");
-    console.log("                                                     ");
-    console.log("            1 - Listar todos os produtos             ");
-    console.log("            2 - Listar produto pelo ID               ");
-    console.log("            3 - Cadastrar Produto                    ");
-    console.log("            4 - Atualizar Produto                    ");
-    console.log("            5 - Deletar Produto                      ");
-    console.log("            0 - Sair                                 ");
-    console.log("                                                     ");
-    console.log("*****************************************************");
-    const opcao: number = leia.questionInt("Entre com a opcao desejada: ");
+if (process.platform === "win32") {
+    require("child_process").execSync("chcp 65001");
+}
 
-    if (opcao === 0) {
-        console.log("\nMuito obrigado por utilizar nosso armarim, volte sempre !!!");
-        sobre();
-        process.exit(0);
+export default function main() {
+
+    const produto1 = new Artesanato(1,"Seda",20,"Tecido");
+    const produto2 = new Papelaria(2,"Pacote de Folhas A4",30,"Papel");
+
+    produto1.visualizar();produto2.visualizar();
+
+
+    let escolha: number;
+    
+
+    while (true) {
+        // process.stdout.write('\x1Bc');
+        geraMenu();
+
+        escolha = rls.questionInt(" Digite o operação desejada: > ");
+
+        if (escolha === 0) {
+            geraSobre();
+            process.exit(0);
+        }
+
+        switch (escolha) {
+            case 1:
+                console.log("LISTAGEM DE PRODUTOS");
+
+               keyPress(); break;
+            case 2:console.log("BUSCAR POR ID");
+
+                keyPress();break;
+            case 3:console.log("CADASTRAR PRODUTO");
+
+                keyPress();break;
+            case 4: console.log("ATUALIZAR PRODUTO");
+
+               keyPress(); break;
+            case 5: console.log("EXCLUIR PRODUTO");
+
+                keyPress();break;
+
+            default: console.log(" Opção inválida. Tente novamente....");
+                keyPress();break;
+        }
     }
 
-    switch (opcao) {
-        case 1:
-            
-            break;
+}
 
-        case 2:
-                
-            break;
 
-        case 3:
-                
-            break;
 
-        case 4:
-               
-            break;
+function geraMenu() {
+    console.log("***********************************");
+    console.log("                                   ");
+    console.log("      Armarim do Carlinho          ");
+    console.log("*                                 *");
+    console.log("***********************************");
+    console.log("*                                 *");
+    console.log("*  1 - Listar todos os Produtos   *");
+    console.log("*  2 - Buscar Produto pelo ID     *");
+    console.log("*  3 - Cadastrar Produto          *");
+    console.log("*  4 - Atualizar Produto          *");
+    console.log("*  5 - Deletar Produto            *");
+    console.log("*  0 - Sair                       *");
+    console.log("*                                 *");
+    console.log("***********************************");
+}
 
-        case 5:
-                
-            break;
-                
-        default:
-            console.log("\nOpção Inválida!\n");
-    }
+function geraSobre(): void {
+    console.log(
+        `
+         ${"*".repeat(40)}
+           Projeto desenvolvido por:
+           Carlos Brenno da Cunha Teixeira - brennobelmont@gmail.com
+           github.com/onnerb13
+         ${"*".repeat(40)}
+        `,
+    );
+}
+
+function keyPress(): void {
+    console.log("\nPressione enter para continuar...");
+    rls.prompt();
 }
 
 
 
 
-function sobre(): void {
-    console.log("\n*******************************************************");
-    console.log("Projeto Desenvolvido por: ");
-    console.log("Carlos Brenno da Cunha Teixeira - brennobelmont@gmail.com");
-    console.log("github.com/onnerb13");
-    console.log("*********************************************************");
-}
+main();
