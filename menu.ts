@@ -10,7 +10,7 @@ if (process.platform === "win32") {
 export default function main() {
 
     const controller = new ProdutoController();
-    const categorias = ["Artesanato", "materialaria"];
+    const categorias = ["Artesanato", "Papelaria"];
     let opcao: number;
 
     gerarECadastrarProdutos(controller);
